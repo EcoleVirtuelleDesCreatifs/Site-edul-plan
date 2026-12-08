@@ -26,7 +26,7 @@ class SimulationGateway implements PaymentGateway
         if ($paiement->created_at->gt(now()->subSeconds(3))) {
             return new ResultatPaiement(ResultatPaiement::ATTENTE);
         }
-        if (str_ends_with(telephone_ci($paiement->telephone), '99')) {
+        if (str_ends_with(telephone_local($paiement->telephone), '99')) {
             return new ResultatPaiement(ResultatPaiement::ECHOUE, message: 'Solde insuffisant ou transaction refusée par l’opérateur (simulation).');
         }
 

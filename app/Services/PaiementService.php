@@ -6,7 +6,9 @@ use App\Models\Echeance;
 use App\Models\Journal;
 use App\Models\Paiement;
 use App\Models\User;
+use App\Notifications\Admin\PaiementAVerifier;
 use App\Notifications\Admin\PaiementEchoueAdmin;
+use App\Notifications\PaiementDeclare;
 use App\Notifications\PaiementEchoue;
 use App\Notifications\PaiementRecu;
 use App\Services\Payment\PaymentGateway;
@@ -19,13 +21,13 @@ class PaiementService
     public function __construct(private PaymentGateway $passerelle) {}
 
     /** Crée la transaction et la lance auprès de l'opérateur. */
-    public function lancer(Echeance $echeance, User $user, string $moyen, ?string $telephone): array
+    public function lancer(Echeance $echeance, User $user, string $moyen, ?string $telephone, ?string $referenceTransaction = null): array
     {
         $plan = $echeance->plan;
 
         // une transaction déjà en cours pour cette échéance est réutilisée (double clic, rafraîchissement)
         $enCours = Paiement::where('echeance_id', $echeance->id)->where('statut', 'en_attente')
-            ->where('created_at', '>', now()->subMinutes(15))->first();
+            ->when($this->passerelle->nom() !== 'transfert', fn ($q) => $q->where('created_at', '>', now()->subMinutes(15)))->first();
         if ($enCours) {
             return ['paiement' => $enCours, 'resultat' => new ResultatPaiement(ResultatPaiement::ATTENTE)];
         }
@@ -37,10 +39,19 @@ class PaiementService
             'echeance_id' => $echeance->id,
             'montant' => $echeance->montant,
             'moyen' => $moyen,
-            'telephone' => $telephone ? telephone_ci($telephone) : $user->telephone,
+            'telephone' => $telephone ? telephone_local($telephone) : $user->telephone,
             'statut' => 'en_attente',
             'passerelle' => $this->passerelle->nom(),
+            'operateur_reference' => $referenceTransaction ? mb_strtoupper(trim($referenceTransaction)) : null,
         ]);
+
+        // paiement par transfert : l'équipe est prévenue pour vérifier la transaction
+        if ($this->passerelle->nom() === 'transfert') {
+            $paiement->load('user', 'plan.enfant', 'echeance');
+            Journal::noter('paiement.declare', 'Paiement déclaré · '.$user->nom_complet.' · '.fcfa($paiement->montant).' · '.$paiement->moyen_libelle.' réf. '.$paiement->operateur_reference, 'bi-hourglass-split text-bleu', $paiement);
+            $user->notify(new PaiementDeclare($paiement));
+            Notification::send(User::equipe()->where('statut', 'actif')->get()->filter->peut('paiements.gerer'), new PaiementAVerifier($paiement));
+        }
 
         $resultat = $this->passerelle->initier($paiement->load('user', 'plan', 'echeance'));
         if ($resultat->statut === ResultatPaiement::ECHOUE) {
@@ -98,7 +109,7 @@ class PaiementService
         return $paiement;
     }
 
-    public function echouer(Paiement $paiement, ?string $message = null, array $donnees = []): void
+    public function echouer(Paiement $paiement, ?string $message = null, array $donnees = [], bool $alerterEquipe = true): void
     {
         if ($paiement->statut !== 'en_attente') {
             return;
@@ -107,7 +118,9 @@ class PaiementService
         $paiement->load('user', 'plan.enfant', 'echeance');
         Journal::noter('paiement.echoue', 'Paiement échoué · '.$paiement->user->nom_complet.' · '.$paiement->moyen_libelle, 'bi-x-circle text-danger', $paiement);
         $paiement->user->notify(new PaiementEchoue($paiement));
-        Notification::send(User::equipe()->where('statut', 'actif')->get()->filter->peut('paiements.voir'), new PaiementEchoueAdmin($paiement));
+        if ($alerterEquipe) {
+            Notification::send(User::equipe()->where('statut', 'actif')->get()->filter->peut('paiements.voir'), new PaiementEchoueAdmin($paiement));
+        }
     }
 
     /** Paiement enregistré par l'équipe (virement, espèces au guichet…). */

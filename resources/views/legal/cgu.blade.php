@@ -10,11 +10,11 @@
 <h2>3. Demande et plan de paiement</h2>
 <p>Toute demande fait l’objet d’une étude. EDUPLAN peut demander des pièces complémentaires, accepter, ajuster ou refuser une demande. Le plan validé (montants, dates, frais éventuels) est communiqué avant le premier paiement.</p>
 <h2>4. Paiements</h2>
-<p>Les paiements s’effectuent depuis l’espace parent par mobile money ou carte bancaire, via un agrégateur agréé. Un reçu est émis pour chaque paiement réussi.</p>
+<p>Les paiements s’effectuent par transfert Orange Money ou Moov Money vers les numéros marchands d’EDUPLAN indiqués sur le site. Le parent déclare la référence de la transaction dans son espace ; un reçu est émis après vérification du paiement par EDUPLAN.</p>
 <h2>5. Retards</h2>
 <p>En cas de difficulté, le parent s’engage à contacter EDUPLAN avant l’échéance. Des rappels et relances sont envoyés automatiquement. Des solutions (report, nouveau calendrier) peuvent être proposées.</p>
 <h2>6. Données personnelles</h2>
 <p>Voir la <a href="{{ route('legal.confidentialite') }}">politique de confidentialité</a>.</p>
 <h2>7. Droit applicable</h2>
-<p>Les présentes conditions sont régies par le droit ivoirien. Tout litige relève des juridictions d’Abidjan.</p>
+<p>Les présentes conditions sont régies par le droit burkinabè. Tout litige relève des juridictions de Ouagadougou.</p>
 @endsection

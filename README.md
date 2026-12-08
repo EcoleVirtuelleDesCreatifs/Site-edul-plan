@@ -1,6 +1,6 @@
-# EDUPLAN · Plateforme Laravel
+# EDUPLAN · Plateforme Laravel · www.educplan.net
 
-**Payer l'école étape par étape.** Site public, espace parent et back-office, développés en Laravel 11 à partir de la maquette EDUPLAN (Bootstrap 5, charte Bleu Confiance #0B2E6B, Vert Réussite #4A9E2F, Crème Karité #FBF6EC, police Nunito).
+**Payer l'école étape par étape.** Site public, espace parent et back-office, pour les familles du **Burkina Faso** (siège : 227, avenue Yatenga, Centre, Ouagadougou · +226 06 63 48 48 · contact@educplan.net), développés en Laravel 11 à partir de la maquette EDUPLAN (Bootstrap 5, charte Bleu Confiance #0B2E6B, Vert Réussite #4A9E2F, Crème Karité #FBF6EC, police Nunito).
 
 ---
 
@@ -24,8 +24,8 @@ Test rapide sans MySQL : `DB_CONNECTION=sqlite` dans `.env`, puis `touch databas
 
 | Accès | Identifiant | Mot de passe |
 |---|---|---|
-| Back-office `/admin/connexion` | `adjoua@eduplan.com` (admin) · `kevin@` (analyste) · `sarah@` (conseillère) · `paul@` (recouvrement) | `EDUPLAN_SEED_PASSWORD` (par défaut `Eduplan@2026`) |
-| Espace parent `/connexion` (démo) | `07 00 00 00 00` ou `koffi.kouassi@exemple.com` | idem · **code PIN : 1234** |
+| Back-office `/admin/connexion` | `admin@educplan.net` · `analyste@` · `conseil@` · `recouvrement@` (même domaine) | `EDUPLAN_SEED_PASSWORD` (par défaut `Eduplan@2026`) |
+| Espace parent `/connexion` (démo) | `70 12 34 56` ou `issouf.ouedraogo@exemple.com` | idem · **code PIN : 1234** |
 
 **Changez ces mots de passe dès la mise en ligne.** Le back-office demande à chaque connexion un code à 6 chiffres envoyé par e-mail. En local (`MAIL_MAILER=log`), le code s'affiche à l'écran et dans `storage/logs/laravel.log`. Il en va de même pour le code SMS d'inscription (`SMS_DRIVER=log`).
 
@@ -44,7 +44,7 @@ Test rapide sans MySQL : `DB_CONNECTION=sqlite` dans `.env`, puis `touch databas
 - Connexion par téléphone ou e-mail, « rester connecté », mot de passe oublié par e-mail.
 - **Demande de plan** en 5 étapes : choix d'un enfant enregistré, établissement (liste des partenaires), aperçu de l'échéancier en direct, dépôt des justificatifs (glisser-déposer, 5 Mo maximum, stockage privé), récapitulatif, envoi sans rechargement de la page.
 - Tableau de bord, enfants, plans et échéances, suivi d'une demande (avec ajout de pièce si le dossier est incomplet), documents (envoi et remplacement), profil, mot de passe, PIN, préférences de notification.
-- **Paiement** : fenêtre de paiement (Orange Money, MTN MoMo, Moov Money, Wave, carte), PIN obligatoire, suivi en direct de la transaction, **reçu** affiché, imprimable, téléchargeable en PDF et envoyé par e-mail en pièce jointe. Chaque reçu porte un lien de vérification d'authenticité (`/recu/verifier/…`).
+- **Paiement par transfert** : le parent envoie le montant à **Orange Money +226 06 63 48 48** ou **Moov Money +226 60 43 69 69** (numéros affichés dans la fenêtre de paiement, avec bouton « Copier »), puis déclare le numéro d'envoi et la **référence de la transaction**, avec son PIN. L'équipe reçoit une alerte, vérifie sur le compte marchand, puis **confirme** (le reçu PDF part par e-mail et SMS) ou **rejette** avec un motif. Une même référence ne peut pas être déclarée deux fois. Le **reçu** s'affiche, s'imprime et se télécharge en PDF. Chaque reçu porte un lien de vérification d'authenticité (`/recu/verifier/…`).
 
 ### Back-office
 - Tableau de bord : KPI, encaissé et prévu sur 6 mois (Chart.js), répartition des demandes, demandes à traiter, retards.
@@ -84,25 +84,29 @@ Mettez `QUEUE_CONNECTION=database` puis lancez en permanence `php artisan queue:
 ### E-mails
 Dans `.env` : `MAIL_MAILER=smtp` et les accès de votre fournisseur (Brevo, Mailgun, LWS, OVH…). `EDUPLAN_ALERT_EMAIL` reçoit les alertes internes.
 
-### Paiement mobile money : CinetPay
-1. Créez un compte marchand sur cinetpay.com (Orange Money, MTN, Moov, Wave et carte en Côte d'Ivoire).
+### Paiement mobile money
+Par défaut (`PAYMENT_DRIVER=transfert`), les parents paient par transfert vers les numéros `EDUPLAN_ORANGE_MONEY` et `EDUPLAN_MOOV_MONEY` du `.env`, et l'équipe confirme chaque paiement dans Back-office › Paiements. Le menu affiche le nombre de paiements à vérifier.
+
+**Option : paiement automatique avec CinetPay**
+1. Créez un compte marchand CinetPay (Orange Money et Moov Money au Burkina Faso).
 2. Dans `.env` : `PAYMENT_DRIVER=cinetpay`, `CINETPAY_API_KEY`, `CINETPAY_SITE_ID`, `CINETPAY_SECRET_KEY`.
 3. L'URL de notification est envoyée automatiquement (`/paiement/notification/cinetpay`). Pour plus de sécurité, chaque notification est revérifiée auprès de l'API.
 
-Pour changer d'agrégateur (PayDunya, Wave Business, etc.), ajoutez une classe qui implémente `App\Services\Payment\PaymentGateway`, puis branchez-la dans `AppServiceProvider`.
+Pour changer d'agrégateur (PayDunya, Ligdicash, etc.), ajoutez une classe qui implémente `App\Services\Payment\PaymentGateway`, puis branchez-la dans `AppServiceProvider`.
 
-Mode démo (`PAYMENT_DRIVER=simulation`) : le paiement est confirmé après environ 3 secondes. **Un numéro se terminant par 99 simule un refus.**
+Mode démo automatique (`PAYMENT_DRIVER=simulation`) : le paiement est confirmé après environ 3 secondes. **Un numéro se terminant par 99 simule un refus.**
 
 ### SMS
-`SMS_DRIVER=http` avec `SMS_HTTP_URL` et `SMS_HTTP_TOKEN` (POST JSON `{to, from, message}`). Pour un fournisseur au format différent (Orange SMS API, Infobip, LeTexto…), adaptez `app/Services/Sms/HttpSmsSender.php`.
+Numéros au format burkinabè (8 chiffres, envoyés en +226). `SMS_DRIVER=http` avec `SMS_HTTP_URL` et `SMS_HTTP_TOKEN` (POST JSON `{to, from, message}`). Pour un fournisseur au format différent (Orange SMS API, Infobip…), adaptez `app/Services/Sms/HttpSmsSender.php`.
 
 ### Hébergement mutualisé (LWS, o2switch…)
-Faites pointer le domaine sur le dossier `public/`. Lancez `php artisan storage:link` (facultatif), `php artisan config:cache`, `php artisan route:cache` et `php artisan view:cache`. Réglez `APP_ENV=production` et `APP_DEBUG=false`. Le site passe en HTTPS automatiquement.
+Faites pointer le domaine **www.educplan.net** sur le dossier `public/` et mettez `APP_URL=https://www.educplan.net` (indispensable pour le sitemap, les liens des e-mails et les balises canoniques). Lancez `php artisan storage:link` (facultatif), `php artisan config:cache`, `php artisan route:cache` et `php artisan view:cache`. Réglez `APP_ENV=production` et `APP_DEBUG=false`. Le site passe en HTTPS automatiquement.
 
 ---
 
 ## 4. À compléter par EDUPLAN
-- Mentions légales (RCCM, hébergeur, directeur de publication) et validation juridique de la politique de confidentialité et des CGU (`resources/views/legal/`).
+- Mentions légales (RCCM, IFU, hébergeur, directeur de publication) et validation juridique de la politique de confidentialité (loi n° 037-2026/ALP, ARCOD) et des CGU (`resources/views/legal/`).
+- Établissements partenaires réels (ceux du seeder sont fictifs).
 - Textes marqués `À VALIDER PAR EDUPLAN` dans `resources/views/public/` (histoire, équipe, liste des documents, critères).
 - Coordonnées et réseaux sociaux : `.env` et `config/eduplan.php`.
 

@@ -1,6 +1,6 @@
 @extends('layouts.public')
 @section('title', 'Payer l’école étape par étape, par mobile money')
-@section('description', 'EDUPLAN permet aux familles de Côte d’Ivoire de payer la scolarité de leurs enfants en plusieurs versements, par Orange Money, MTN MoMo, Moov Money ou Wave. Simulez votre échéancier gratuitement.')
+@section('description', 'EDUPLAN permet aux familles du Burkina Faso de payer la scolarité de leurs enfants en plusieurs versements, par Orange Money ou Moov Money. Simulez votre échéancier gratuitement.')
 
 @section('content')
 <section class="hero-slider" id="hero" data-theme="creme" aria-roledescription="carrousel" aria-label="Présentation d’EDUPLAN">
@@ -32,7 +32,7 @@
         <div class="col-lg-6 hs-texte">
           <p class="eyebrow a" style="--i:0">Paiement en 2 clics</p>
           <h2 class="display-4 mb-3 a" style="--i:1">Payez depuis votre <span class="vert-clair">téléphone.</span></h2>
-          <p class="lead mb-4 a" style="--i:2">Orange Money, MTN MoMo, Moov Money, Wave ou carte : réglez chaque étape où que vous soyez et recevez votre reçu immédiatement.</p>
+          <p class="lead mb-4 a" style="--i:2">Orange Money ou Moov Money : réglez chaque étape où que vous soyez, depuis votre téléphone, et recevez votre reçu par e-mail.</p>
           <div class="d-flex flex-wrap gap-2 a" style="--i:3"><a class="btn btn-success btn-lg" href="{{ route('register') }}">Créer mon compte</a><a class="btn btn-outline-light btn-lg" href="{{ route('processus') }}">Voir le processus</a></div>
         </div>
         <div class="col-lg-5 offset-lg-1"><div class="hs-visuel"><div class="hs-phone hs-float">
@@ -40,15 +40,15 @@
         <div class="d-flex justify-content-between align-items-center mb-3"><img src="{{ asset('assets/img/logo-eduplan.svg') }}" loading="lazy" alt="" height="22"><i class="bi bi-bell text-bleu"></i></div>
         <div class="hs-check"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27 l8 8 l15 -16"/></svg></div>
         <div class="text-center fw-black text-bleu fs-5 mt-2">Paiement réussi</div>
-        <div class="text-center small text-gris fw-bold mb-3">Wave · 3 nov. 2026</div>
+        <div class="text-center small text-gris fw-bold mb-3">Orange Money · 3 nov.</div>
         <div class="montant-box mb-3 py-2"><span class="small">Échéance 2/4</span><strong class="fs-4">75 000 F</strong></div>
         <div class="etapes-h mb-2"><span class="p ok"></span><span class="l ok"></span><span class="p ok"></span><span class="l ok"></span><span class="p cours"></span><span class="l"></span><span class="p"></span></div>
         <div class="small fw-bold text-gris text-center">2 étapes sur 4 réglées</div>
       </div>
     </div>
     <div class="hs-chip hs-chip-c"><span class="logo-dot" style="background:#F27A1A">OM</span> Orange Money</div>
-    <div class="hs-chip hs-chip-d"><span class="logo-dot" style="background:#E5B800">Mo</span> MTN MoMo</div>
-    <div class="hs-chip hs-chip-e"><span class="logo-dot" style="background:#1DC8F2">W</span> Wave</div></div></div>
+    <div class="hs-chip hs-chip-d"><span class="logo-dot" style="background:#0066B3">Mv</span> Moov Money</div>
+    <div class="hs-chip hs-chip-e"><i class="bi bi-receipt text-vert"></i> Reçu par e-mail</div></div></div>
       </div>
     </div>
     <div class="hs-slide" data-theme="menthe" role="group" aria-roledescription="diapositive" aria-label="3 sur 4 : Simulateur" aria-hidden="true">
@@ -176,13 +176,14 @@
 <section class="section bg-creme" id="contact">
   <div class="container"><div class="row g-5">
     <div class="col-lg-5"><p class="eyebrow">Contact</p><h2>Parlons de votre projet</h2><p class="mb-4">Parent ou établissement, laissez-nous vos coordonnées : un conseiller vous rappelle.</p>
-      <ul class="list-unstyled fw-bold text-bleu"><li class="mb-2"><i class="bi bi-telephone text-vert me-2"></i>{{ config('eduplan.contact.telephone') }}</li><li class="mb-2"><i class="bi bi-whatsapp text-vert me-2"></i>WhatsApp : <a href="{{ config('eduplan.reseaux.whatsapp') }}" target="_blank" rel="noopener">{{ config('eduplan.contact.whatsapp') }}</a></li><li class="mb-2"><i class="bi bi-envelope text-vert me-2"></i><a href="mailto:{{ config('eduplan.contact.email') }}">{{ config('eduplan.contact.email') }}</a></li><li><i class="bi bi-geo-alt text-vert me-2"></i>Abidjan, Côte d’Ivoire</li></ul></div>
+      <div class="card-ep p-3 mb-4 h-auto"><div class="fw-black text-bleu mb-2"><i class="bi bi-phone text-vert me-1"></i>Paiement mobile</div>@foreach (collect(config('eduplan.moyens'))->filter(fn ($m) => ! empty($m['numero'])) as $m)<div class="d-flex align-items-center gap-2 py-1"><span class="logo-dot" style="background:{{ $m['couleur'] }}">{{ mb_substr($m['abr'], 0, 2) }}</span><span class="fw-bold">{{ $m['libelle'] }}</span><span class="ms-auto fw-black text-bleu">{{ $m['numero'] }}</span></div>@endforeach</div>
+      <ul class="list-unstyled fw-bold text-bleu"><li class="mb-2"><i class="bi bi-telephone text-vert me-2"></i>{{ config('eduplan.contact.telephone') }}</li><li class="mb-2"><i class="bi bi-whatsapp text-vert me-2"></i>WhatsApp : <a href="{{ config('eduplan.reseaux.whatsapp') }}" target="_blank" rel="noopener">{{ config('eduplan.contact.whatsapp') }}</a></li><li class="mb-2"><i class="bi bi-envelope text-vert me-2"></i><a href="mailto:{{ config('eduplan.contact.email') }}">{{ config('eduplan.contact.email') }}</a></li><li><i class="bi bi-geo-alt text-vert me-2"></i>{{ config('eduplan.contact.adresse') }}</li></ul></div>
     <div class="col-lg-7"><form class="card-ep card-ombre p-4" novalidate method="POST" action="{{ route('contact.store') }}" data-ajax>
       @csrf
       <div class="d-none" aria-hidden="true"><label>Site web <input name="site_web" tabindex="-1" autocomplete="off"></label></div>
       <div class="row g-3">
         <div class="col-md-6"><label class="form-label" for="c-nom">Nom et prénoms</label><input id="c-nom" name="nom" class="form-control" maxlength="120" required autocomplete="name"><div class="invalid-feedback">Indiquez votre nom.</div></div>
-        <div class="col-md-6"><label class="form-label" for="c-tel">Téléphone</label><div class="input-group"><span class="input-group-text">+225</span><input id="c-tel" name="telephone" class="form-control" required inputmode="tel" pattern="[0-9 ]{10,14}" placeholder="07 00 00 00 00"><div class="invalid-feedback">Numéro à 10 chiffres.</div></div></div>
+        <div class="col-md-6"><label class="form-label" for="c-tel">Téléphone</label><div class="input-group"><span class="input-group-text">+226</span><input id="c-tel" name="telephone" class="form-control" required inputmode="tel" pattern="[0-9 ]{8,11}" placeholder="70 12 34 56"><div class="invalid-feedback">Numéro à 8 chiffres.</div></div></div>
         <div class="col-md-6"><label class="form-label" for="c-profil">Vous êtes</label><select id="c-profil" name="profil" class="form-select"><option>Parent d’élève</option><option>Établissement scolaire</option><option>Autre</option></select></div>
         <div class="col-md-6"><label class="form-label" for="c-mail">E-mail <span class="text-gris fw-semibold">(facultatif)</span></label><input id="c-mail" name="email" type="email" class="form-control" autocomplete="email"></div>
         <div class="col-12"><label class="form-label" for="c-msg">Message</label><textarea id="c-msg" name="message" class="form-control" rows="4" maxlength="2000"></textarea></div>

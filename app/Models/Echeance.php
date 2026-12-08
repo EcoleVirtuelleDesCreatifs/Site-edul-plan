@@ -29,6 +29,14 @@ class Echeance extends Model
         return $this->paiements()->where('statut', 'reussi')->latest('paye_le')->first();
     }
 
+    /** Paiement par transfert déclaré par la famille et pas encore vérifié. */
+    public function paiementEnVerification(): ?Paiement
+    {
+        $liste = $this->relationLoaded('paiements') ? $this->paiements : $this->paiements()->get();
+
+        return $liste->first(fn ($p) => $p->statut === 'en_attente');
+    }
+
     public function estPayee(): bool
     {
         return $this->statut === 'payee';
@@ -54,6 +62,9 @@ class Echeance extends Model
     {
         if ($this->estPayee()) {
             return 'Payée';
+        }
+        if ($this->paiementEnVerification()) {
+            return 'En vérification';
         }
         if ($this->estEnRetard()) {
             return 'En retard';

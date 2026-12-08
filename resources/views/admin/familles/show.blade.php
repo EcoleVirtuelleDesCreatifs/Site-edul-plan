@@ -3,7 +3,7 @@
 @section('content')
 <div class="d-flex justify-content-between align-items-start mb-4 flex-wrap gap-3">
   <div class="d-flex align-items-center gap-3"><span class="avatar" style="width:60px;height:60px;font-size:1.3rem">{{ $f->initiales }}</span><div><a class="small fw-bold" href="{{ route('admin.familles.index') }}"><i class="bi bi-arrow-left me-1"></i>Familles</a><h1 class="h3 mb-0">{{ $f->civilite }} {{ $f->nom_complet }} {{ badge($f->situation()) }}</h1><div class="small text-gris fw-bold">Inscrit·e le {{ date_fr($f->created_at) }} · dernière connexion {{ $f->last_login_at ? $f->last_login_at->locale('fr')->diffForHumans() : 'jamais' }}</div></div></div>
-  <div class="d-flex gap-2"><a class="btn btn-ghost" href="tel:+225{{ $f->telephone }}"><i class="bi bi-telephone me-1"></i>Appeler</a><a class="btn btn-ghost" href="https://wa.me/225{{ $f->whatsapp ?: $f->telephone }}" target="_blank" rel="noopener"><i class="bi bi-whatsapp me-1"></i>WhatsApp</a><a class="btn btn-ghost" href="mailto:{{ $f->email }}"><i class="bi bi-envelope me-1"></i>E-mail</a></div>
+  <div class="d-flex gap-2"><a class="btn btn-ghost" href="tel:+226{{ $f->telephone }}"><i class="bi bi-telephone me-1"></i>Appeler</a><a class="btn btn-ghost" href="https://wa.me/226{{ $f->whatsapp ?: $f->telephone }}" target="_blank" rel="noopener"><i class="bi bi-whatsapp me-1"></i>WhatsApp</a><a class="btn btn-ghost" href="mailto:{{ $f->email }}"><i class="bi bi-envelope me-1"></i>E-mail</a></div>
 </div>
 <div class="row g-4">
   <div class="col-xl-4"><div class="panneau mb-4"><h5 class="mb-3">Coordonnées</h5>

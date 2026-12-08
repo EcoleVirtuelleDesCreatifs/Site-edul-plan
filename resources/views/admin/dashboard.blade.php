@@ -3,6 +3,10 @@
 @section('content')
 <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4"><div><h1 class="h3 mb-1">Tableau de bord</h1><p class="mb-0 text-gris fw-bold">Activité du {{ date_fr(now()) }}</p></div>
   <div class="btn-group" role="group" aria-label="Période">@foreach ([7 => '7 j', 30 => '30 j', 365 => 'Année'] as $v => $l)<a class="btn btn-sm {{ $jours === $v ? 'btn-primary' : 'btn-outline-primary' }}" href="{{ route('admin.dashboard', ['periode' => $v]) }}">{{ $l }}</a>@endforeach</div></div>
+@php $aVerifier = \App\Models\Paiement::where('statut', 'en_attente')->where('passerelle', 'transfert')->count(); @endphp
+@if ($aVerifier)
+  <div class="alert bg-bleu-10 border-0 d-flex flex-wrap gap-3 align-items-center"><i class="bi bi-hourglass-split fs-4 text-bleu"></i><div class="flex-grow-1"><strong class="text-bleu">{{ $aVerifier }} paiement(s) Orange Money / Moov Money à vérifier.</strong> Contrôlez les transactions sur les comptes marchands puis confirmez-les pour émettre les reçus.</div><a class="btn btn-sm btn-primary" href="{{ route('admin.paiements.index', ['statut' => 'en_attente']) }}">Vérifier</a></div>
+@endif
 <div class="row g-3 mb-4">
   @php
     $d = $kpi['delta_retard'];

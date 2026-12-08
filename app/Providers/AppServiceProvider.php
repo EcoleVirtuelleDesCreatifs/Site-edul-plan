@@ -6,6 +6,7 @@ use App\Models\User;
 use App\Services\Payment\CinetPayGateway;
 use App\Services\Payment\PaymentGateway;
 use App\Services\Payment\SimulationGateway;
+use App\Services\Payment\TransfertGateway;
 use App\Services\Sms\HttpSmsSender;
 use App\Services\Sms\LogSmsSender;
 use App\Services\Sms\SmsSender;
@@ -24,7 +25,11 @@ class AppServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->app->bind(SmsSender::class, fn () => config('services.sms.driver') === 'http' ? new HttpSmsSender : new LogSmsSender);
-        $this->app->bind(PaymentGateway::class, fn () => config('services.payment.driver') === 'cinetpay' ? new CinetPayGateway : new SimulationGateway);
+        $this->app->bind(PaymentGateway::class, fn () => match (config('services.payment.driver')) {
+            'cinetpay' => new CinetPayGateway,
+            'simulation' => new SimulationGateway,
+            default => new TransfertGateway,
+        });
     }
 
     public function boot(): void

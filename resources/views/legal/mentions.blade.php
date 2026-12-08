@@ -6,7 +6,7 @@
 <h2>Éditeur du site</h2>
 <p>Le site {{ parse_url(config('app.url'), PHP_URL_HOST) }} est édité par EDUPLAN, {{ config('eduplan.contact.adresse') }}.<br>
 Téléphone : {{ config('eduplan.contact.telephone') }} · E-mail : {{ config('eduplan.contact.email') }}<br>
-Registre du commerce (RCCM) : <em>à compléter</em> · Directeur de la publication : <em>à compléter</em>.</p>
+RCCM et IFU : <em>à compléter</em> · Directeur de la publication : <em>à compléter</em>.</p>
 <h2>Hébergement</h2>
 <p>Le site est hébergé par : <em>nom, adresse et téléphone de l’hébergeur à compléter</em>.</p>
 <h2>Propriété intellectuelle</h2>

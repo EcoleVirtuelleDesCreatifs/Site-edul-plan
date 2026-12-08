@@ -134,7 +134,11 @@ Route::prefix('admin')->name('admin.')->group(function () {
             Route::post('/paiements/{paiement}/verifier', [Admin\PaiementController::class, 'verifier'])->name('paiements.verifier');
             Route::get('/paiements/{paiement}/recu', [Admin\PaiementController::class, 'recu'])->name('paiements.recu');
         });
-        Route::post('/echeances/{echeance}/paiement', [Admin\PaiementController::class, 'manuel'])->middleware('permission:paiements.gerer')->name('paiements.manuel');
+        Route::middleware('permission:paiements.gerer')->group(function () {
+            Route::post('/echeances/{echeance}/paiement', [Admin\PaiementController::class, 'manuel'])->name('paiements.manuel');
+            Route::post('/paiements/{paiement}/confirmer', [Admin\PaiementController::class, 'confirmer'])->name('paiements.confirmer');
+            Route::post('/paiements/{paiement}/rejeter', [Admin\PaiementController::class, 'rejeter'])->name('paiements.rejeter');
+        });
 
         Route::get('/retards', [Admin\RetardController::class, 'index'])->middleware('permission:familles.voir')->name('retards.index');
         Route::middleware('permission:relances.envoyer')->group(function () {

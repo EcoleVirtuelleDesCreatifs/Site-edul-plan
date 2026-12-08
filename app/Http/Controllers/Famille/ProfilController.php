@@ -30,7 +30,7 @@ class ProfilController extends Controller
             'employeur' => ['nullable', 'string', 'max:150'],
         ]);
         $d['nom'] = mb_strtoupper($d['nom']);
-        $d['whatsapp'] = $d['whatsapp'] ? telephone_ci($d['whatsapp']) : null;
+        $d['whatsapp'] = $d['whatsapp'] ? telephone_local($d['whatsapp']) : null;
         $u->update($d);
 
         return back()->with('succes', 'Profil mis à jour.');

@@ -21,7 +21,7 @@ class HttpSmsSender implements SmsSender
         }
         try {
             $r = Http::withToken((string) config('services.sms.http.token'))->timeout(15)->acceptJson()->post($url, [
-                'to' => '+225'.telephone_ci($telephone),
+                'to' => '+226'.telephone_local($telephone),
                 'from' => config('services.sms.sender'),
                 'message' => $message,
             ]);

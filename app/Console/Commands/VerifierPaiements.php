@@ -15,7 +15,7 @@ class VerifierPaiements extends Command
     public function handle(PaiementService $service): int
     {
         $n = 0;
-        Paiement::where('statut', 'en_attente')->where('passerelle', '!=', 'manuel')->where('created_at', '<', now()->subMinutes(2))
+        Paiement::where('statut', 'en_attente')->whereNotIn('passerelle', ['manuel', 'transfert'])->where('created_at', '<', now()->subMinutes(2))
             ->each(function (Paiement $p) use ($service, &$n) {
                 $p = $service->actualiser($p);
                 // au-delà de 2 heures sans réponse, la transaction est abandonnée

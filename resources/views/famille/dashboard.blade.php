@@ -34,7 +34,11 @@
         @if ($j < 0)<span class="pill rouge">En retard de {{ -$j }} j</span>@elseif ($j <= 7)<span class="pill orange">Dans {{ $j }} jour{{ $j > 1 ? 's' : '' }}</span>@else<span class="pill bleu">Dans {{ $j }} jours</span>@endif</div>
       <div class="d-flex align-items-center gap-3 mb-3"><span class="avatar" style="background:{{ $e->couleur }}">{{ $e->initiales }}</span><div><div class="fw-black text-bleu">{{ $e->nom_complet }}</div><div class="small text-gris fw-bold">{{ $e->classe }} · {{ $e->ecole }}</div></div></div>
       <div class="montant-box mb-3"><span>Échéance {{ $prochaine->numero }}/{{ $pl->nb_echeances }} · {{ date_fr($prochaine->date_echeance) }}</span><strong>{{ fcfa($prochaine->montant) }}</strong></div>
-      @include('famille.partials.btn-payer', ['e' => $prochaine, 'plan' => $pl, 'classe' => 'btn-success w-100 btn-lg', 'texte' => '<i class="bi bi-phone me-2"></i>Payer maintenant'])
+      @if ($pv = $prochaine->paiementEnVerification())
+        <div class="alert bg-bleu-10 border-0 mb-0 small"><i class="bi bi-hourglass-split me-1 text-bleu"></i><strong class="text-bleu">Paiement déclaré le {{ date_fr($pv->created_at, 'court') }}</strong> ({{ $pv->moyen_libelle }}, réf. {{ $pv->operateur_reference }}) : vérification en cours. Votre reçu arrivera par e-mail.</div>
+      @else
+        @include('famille.partials.btn-payer', ['e' => $prochaine, 'plan' => $pl, 'classe' => 'btn-success w-100 btn-lg', 'texte' => '<i class="bi bi-phone me-2"></i>Payer maintenant'])
+      @endif
     @elseif ($plans->isEmpty())
       <div class="panneau-titre"><h5>Bienvenue sur EDUPLAN</h5></div>
       <p>Vous n’avez pas encore de plan de paiement. Faites votre première demande : la réponse arrive en quelques jours.</p>

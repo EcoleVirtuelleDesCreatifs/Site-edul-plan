@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 
 /**
- * Agrégateur CinetPay (Côte d'Ivoire) : Orange Money, MTN MoMo, Moov Money, Wave et carte bancaire.
+ * Agrégateur CinetPay (option de paiement automatique, disponible au Burkina Faso) : Orange Money, Moov Money, carte bancaire.
  * Documentation : https://docs.cinetpay.com
  */
 class CinetPayGateway implements PaymentGateway
@@ -43,12 +43,12 @@ class CinetPayGateway implements PaymentGateway
             'customer_name' => $user->prenoms,
             'customer_surname' => $user->nom,
             'customer_email' => $user->email,
-            'customer_phone_number' => '+225'.telephone_ci($paiement->telephone ?: $user->telephone),
-            'customer_address' => $user->adresse ?: 'Abidjan',
-            'customer_city' => $user->commune ?: 'Abidjan',
-            'customer_country' => 'CI',
-            'customer_state' => 'CI',
-            'customer_zip_code' => '00225',
+            'customer_phone_number' => '+226'.telephone_local($paiement->telephone ?: $user->telephone),
+            'customer_address' => $user->adresse ?: 'Ouagadougou',
+            'customer_city' => $user->commune ?: 'Ouagadougou',
+            'customer_country' => 'BF',
+            'customer_state' => 'BF',
+            'customer_zip_code' => '00226',
             'metadata' => $paiement->reference,
         ];
 

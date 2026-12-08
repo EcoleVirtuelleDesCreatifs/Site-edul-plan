@@ -8,9 +8,9 @@
     <div class="d-flex flex-wrap gap-3 py-3 border-bottom align-items-start">
       <span class="avatar sm {{ $m->statut === 'nouveau' ? '' : 'bleu' }}">{{ initiales($m->nom) }}</span>
       <div class="flex-grow-1" style="min-width:220px"><div class="fw-bold text-bleu">{{ $m->nom }} <span class="small text-gris fw-semibold">· {{ $m->profil }}</span></div>
-        <div class="small"><a href="tel:+225{{ $m->telephone }}">{{ telephone_affiche($m->telephone) }}</a>@if($m->email) · <a href="mailto:{{ $m->email }}">{{ $m->email }}</a>@endif · {{ $m->created_at->locale('fr')->diffForHumans() }}</div>
+        <div class="small"><a href="tel:+226{{ $m->telephone }}">{{ telephone_affiche($m->telephone) }}</a>@if($m->email) · <a href="mailto:{{ $m->email }}">{{ $m->email }}</a>@endif · {{ $m->created_at->locale('fr')->diffForHumans() }}</div>
         @if ($m->message)<p class="mb-0 mt-1">{{ $m->message }}</p>@endif</div>
-      <div class="d-flex gap-2 align-items-center">{{ badge($m->statut_libelle) }}<a class="btn btn-sm btn-ghost" href="https://wa.me/225{{ $m->telephone }}" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i></a>
+      <div class="d-flex gap-2 align-items-center">{{ badge($m->statut_libelle) }}<a class="btn btn-sm btn-ghost" href="https://wa.me/226{{ $m->telephone }}" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i></a>
         <form method="POST" action="{{ route('admin.messages.traiter', $m) }}">@csrf @method('PUT')<button class="btn btn-sm {{ $m->statut === 'nouveau' ? 'btn-success' : 'btn-ghost' }}">{{ $m->statut === 'nouveau' ? 'Marquer traité' : 'Rouvrir' }}</button></form></div>
     </div>
   @empty

@@ -16,12 +16,12 @@
 <link rel="canonical" href="{{ $canonique }}">
 <meta name="theme-color" content="#0B2E6B">
 <meta name="author" content="EDUPLAN">
-<meta name="geo.region" content="CI">
-<meta name="geo.placename" content="Abidjan">
+<meta name="geo.region" content="BF">
+<meta name="geo.placename" content="Ouagadougou">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="EDUPLAN">
-<meta property="og:locale" content="fr_CI">
+<meta property="og:locale" content="fr_BF">
 <meta property="og:title" content="{{ $titreComplet }}">
 <meta property="og:description" content="{{ $description }}">
 <meta property="og:url" content="{{ $canonique }}">
@@ -56,11 +56,12 @@
             'image' => $image,
             'email' => config('eduplan.contact.email'),
             'telephone' => config('eduplan.contact.telephone'),
-            'areaServed' => ['@type' => 'Country', 'name' => 'Côte d’Ivoire'],
-            'address' => ['@type' => 'PostalAddress', 'addressLocality' => 'Abidjan', 'addressCountry' => 'CI'],
+            'areaServed' => ['@type' => 'Country', 'name' => 'Burkina Faso'],
+            'address' => ['@type' => 'PostalAddress', 'streetAddress' => config('eduplan.contact.rue'), 'addressLocality' => config('eduplan.contact.ville'), 'addressRegion' => config('eduplan.contact.region'), 'addressCountry' => config('eduplan.contact.pays')],
             'openingHours' => 'Mo-Fr 08:00-18:00',
             'currenciesAccepted' => 'XOF',
-            'paymentAccepted' => 'Orange Money, MTN MoMo, Moov Money, Wave, Carte bancaire',
+            'paymentAccepted' => 'Orange Money, Moov Money',
+            'priceRange' => 'XOF',
             'sameAs' => array_values(config('eduplan.reseaux')),
         ],
         [
@@ -68,7 +69,7 @@
             '@id' => url('/').'#site',
             'url' => url('/'),
             'name' => 'EDUPLAN',
-            'inLanguage' => 'fr-CI',
+            'inLanguage' => 'fr-BF',
             'publisher' => ['@id' => url('/').'#organisation'],
         ],
     ],

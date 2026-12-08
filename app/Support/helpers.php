@@ -60,7 +60,7 @@ if (! function_exists('badge')) {
     {
         $classes = [
             'Validée' => '', 'Réussi' => '', 'À jour' => '', 'Validé' => '', 'Actif' => '', 'Partenaire' => '', 'Payée' => '', 'Soldé' => '', 'Traité' => '',
-            'En étude' => 'bleu', 'En attente' => 'bleu', 'En discussion' => 'bleu', 'Prochaine' => 'bleu', 'Nouveau' => 'bleu',
+            'En étude' => 'bleu', 'En attente' => 'bleu', 'En discussion' => 'bleu', 'Prochaine' => 'bleu', 'Nouveau' => 'bleu', 'En vérification' => 'bleu',
             'Invité' => 'gris', 'Prospect' => 'gris', 'À venir' => 'gris', 'Annulée' => 'gris',
             'Incomplète' => 'orange', 'À renouveler' => 'orange', 'Suspendu' => 'orange',
             'Refusée' => 'rouge', 'Refusé' => 'rouge', 'Échoué' => 'rouge', 'En retard' => 'rouge',
@@ -71,12 +71,14 @@ if (! function_exists('badge')) {
     }
 }
 
-if (! function_exists('telephone_ci')) {
-    /** Normalise un numéro ivoirien : « 07 00 00 00 00 » => « 0700000000 ». */
-    function telephone_ci(?string $tel): string
+if (! function_exists('telephone_local')) {
+    /** Normalise un numéro burkinabè : « +226 70 00 00 00 » => « 70000000 » (8 chiffres). */
+    function telephone_local(?string $tel): string
     {
         $n = preg_replace('/\D/', '', (string) $tel);
-        if (str_starts_with($n, '225') && strlen($n) === 13) {
+        if (str_starts_with($n, '00226') && strlen($n) === 13) {
+            $n = substr($n, 5);
+        } elseif (str_starts_with($n, '226') && strlen($n) === 11) {
             $n = substr($n, 3);
         }
 
@@ -87,9 +89,17 @@ if (! function_exists('telephone_ci')) {
 if (! function_exists('telephone_affiche')) {
     function telephone_affiche(?string $tel): string
     {
-        $n = telephone_ci($tel);
+        $n = telephone_local($tel);
 
-        return $n ? '+225 '.trim(chunk_split($n, 2, ' ')) : '—';
+        return $n ? '+226 '.trim(chunk_split($n, 2, ' ')) : '—';
+    }
+}
+
+if (! function_exists('telephone_valide')) {
+    /** Mobile burkinabè : 8 chiffres commençant par 0, 5, 6 ou 7. */
+    function telephone_valide(?string $tel): bool
+    {
+        return (bool) preg_match('/^[0567][0-9]{7}$/', telephone_local($tel));
     }
 }
 

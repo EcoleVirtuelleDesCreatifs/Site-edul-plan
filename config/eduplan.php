@@ -4,22 +4,26 @@ return [
 
     'nom' => 'EDUPLAN',
     'slogan' => 'Payer l’école étape par étape',
-    'description' => 'EDUPLAN permet aux familles de Côte d’Ivoire de payer la scolarité de leurs enfants étape par étape, selon un échéancier clair, par mobile money.',
+    'description' => 'EDUPLAN permet aux familles du Burkina Faso de payer la scolarité de leurs enfants étape par étape, selon un échéancier clair, par mobile money.',
 
     'contact' => [
-        'email' => env('EDUPLAN_CONTACT_EMAIL', 'contact@eduplan.com'),
-        'telephone' => env('EDUPLAN_CONTACT_TEL', '+225 07 00 00 00 00'),
-        'whatsapp' => env('EDUPLAN_WHATSAPP', '+225 07 00 00 00 00'),
-        'adresse' => 'Abidjan, Côte d’Ivoire',
+        'email' => env('EDUPLAN_CONTACT_EMAIL', 'contact@educplan.net'),
+        'telephone' => env('EDUPLAN_CONTACT_TEL', '+226 06 63 48 48'),
+        'whatsapp' => env('EDUPLAN_WHATSAPP', '+226 06 63 48 48'),
+        'adresse' => '227, avenue Yatenga, Centre, Ouagadougou, Burkina Faso',
+        'rue' => '227, avenue Yatenga',
+        'ville' => 'Ouagadougou',
+        'region' => 'Centre',
+        'pays' => 'BF',
         'horaires' => 'Lun. – ven., 8 h – 18 h',
-        'alertes' => env('EDUPLAN_ALERT_EMAIL', env('EDUPLAN_CONTACT_EMAIL', 'contact@eduplan.com')),
+        'alertes' => env('EDUPLAN_ALERT_EMAIL', env('EDUPLAN_CONTACT_EMAIL', 'contact@educplan.net')),
     ],
 
     'reseaux' => [
         'facebook' => 'https://www.facebook.com/',
         'instagram' => 'https://www.instagram.com/',
         'linkedin' => 'https://www.linkedin.com/',
-        'whatsapp' => 'https://wa.me/2250700000000',
+        'whatsapp' => 'https://wa.me/22606634848',
     ],
 
     'seed_password' => env('EDUPLAN_SEED_PASSWORD', 'Eduplan@2026'),
@@ -48,11 +52,11 @@ return [
 
     'classes' => ['Maternelle (PS/MS/GS)', 'CP1', 'CP2', 'CE1', 'CE2', 'CM1', 'CM2', '6e', '5e', '4e', '3e', '2nde', '1re', 'Terminale', 'Supérieur (BTS, Licence…)'],
 
-    'communes' => ['Abobo', 'Adjamé', 'Attécoubé', 'Cocody', 'Koumassi', 'Marcory', 'Plateau', 'Port-Bouët', 'Treichville', 'Yopougon', 'Bingerville', 'Songon', 'Anyama', 'Autre ville'],
+    'communes' => ['Ouagadougou', 'Bobo-Dioulasso', 'Koudougou', 'Ouahigouya', 'Banfora', 'Kaya', 'Tenkodogo', 'Fada N’Gourma', 'Dédougou', 'Ziniaré', 'Koupéla', 'Pouytenga', 'Manga', 'Réo', 'Gaoua', 'Dori', 'Kombissiri', 'Saaba', 'Komsilga', 'Autre ville'],
 
-    'pieces' => ['Carte nationale d’identité', 'Passeport', 'Carte consulaire', 'Titre de séjour', 'Attestation d’identité'],
+    'pieces' => ['CNIB (carte nationale d’identité burkinabè)', 'Passeport', 'Carte consulaire', 'Carte de résident', 'Attestation d’identité'],
 
-    'nationalites' => ['Ivoirienne', 'Burkinabè', 'Malienne', 'Guinéenne', 'Sénégalaise', 'Autre'],
+    'nationalites' => ['Burkinabè', 'Ivoirienne', 'Malienne', 'Nigérienne', 'Togolaise', 'Ghanéenne', 'Béninoise', 'Autre'],
 
     'revenus' => ['Moins de 150 000 F CFA', '150 000 – 300 000 F CFA', '300 000 – 600 000 F CFA', 'Plus de 600 000 F CFA', 'Je préfère ne pas répondre'],
 
@@ -62,13 +66,15 @@ return [
 
     'frequences' => [1 => 'Mensuelle', 2 => 'Tous les 2 mois', 3 => 'Trimestrielle'],
 
-    /* Moyens de paiement : code => [libellé, abréviation, couleur, canal CinetPay] */
+    /*
+     * Moyens de paiement. « numero » = numéro marchand vers lequel le parent envoie l'argent
+     * (paiement par transfert, vérifié par l'équipe avant l'émission du reçu).
+     */
     'moyens' => [
-        'orange_money' => ['libelle' => 'Orange Money', 'abr' => 'OM', 'couleur' => '#F27A1A', 'mobile' => true],
-        'mtn_momo' => ['libelle' => 'MTN MoMo', 'abr' => 'MoMo', 'couleur' => '#E5B800', 'mobile' => true],
-        'moov_money' => ['libelle' => 'Moov Money', 'abr' => 'Moov', 'couleur' => '#0066B3', 'mobile' => true],
-        'wave' => ['libelle' => 'Wave', 'abr' => 'W', 'couleur' => '#1DC8F2', 'mobile' => true],
-        'carte' => ['libelle' => 'Carte bancaire', 'abr' => 'CB', 'couleur' => '#0B2E6B', 'mobile' => false],
+        'orange_money' => ['libelle' => 'Orange Money', 'abr' => 'OM', 'couleur' => '#F27A1A', 'mobile' => true,
+            'numero' => env('EDUPLAN_ORANGE_MONEY', '+226 06 63 48 48')],
+        'moov_money' => ['libelle' => 'Moov Money', 'abr' => 'Moov', 'couleur' => '#0066B3', 'mobile' => true,
+            'numero' => env('EDUPLAN_MOOV_MONEY', '+226 60 43 69 69')],
         'virement' => ['libelle' => 'Virement / espèces', 'abr' => 'VIR', 'couleur' => '#6B7385', 'mobile' => false, 'guichet' => true],
     ],
 
@@ -106,6 +112,6 @@ return [
         'canal_whatsapp' => true,
         'canal_email' => true,
         'modele_rappel' => 'Bonjour {prenom}, votre échéance EDUPLAN de {montant} pour {enfant} est prévue le {date}. Payez depuis votre espace : {lien}',
-        'moyens_actifs' => ['orange_money', 'mtn_momo', 'moov_money', 'wave', 'carte', 'virement'],
+        'moyens_actifs' => ['orange_money', 'moov_money', 'virement'],
     ],
 ];

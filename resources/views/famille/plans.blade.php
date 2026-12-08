@@ -17,6 +17,8 @@
             @if ($x->estPayee())
               @php $pr = $x->paiements->firstWhere('statut', 'reussi'); @endphp
               @if ($pr)<a class="btn btn-sm btn-ghost" href="{{ route('espace.recus.show', $pr->recu_numero) }}" data-recu="{{ route('espace.recus.show', $pr->recu_numero) }}">Reçu</a>@endif
+            @elseif ($pv = $x->paiementEnVerification())
+              <span class="small text-gris fw-bold" title="Référence {{ $pv->operateur_reference }}"><i class="bi bi-hourglass-split me-1"></i>Déclaré le {{ date_fr($pv->created_at, 'court') }}</span>
             @elseif ($p->statut === 'actif')
               @include('famille.partials.btn-payer', ['e' => $x, 'plan' => $p, 'classe' => 'btn-sm '.($nx && $nx->id === $x->id ? 'btn-success' : 'btn-ghost'), 'texte' => $nx && $nx->id === $x->id ? 'Payer' : 'Payer en avance'])
             @endif

@@ -5,14 +5,18 @@ document.addEventListener('DOMContentLoaded', () => {
   const $ = (s) => document.querySelector(s);
   const modalPay = new bootstrap.Modal(mPay), modalRecu = new bootstrap.Modal('#modal-recu');
   const form = $('#pay-etape1');
-  const etape = (k) => ['#pay-etape1', '#pay-etape2', '#pay-etape3', '#pay-etape4'].forEach((s, i) => $(s).classList.toggle('d-none', i !== k));
+  const etape = (k) => ['#pay-etape1', '#pay-etape2', '#pay-etape3', '#pay-etape4', '#pay-etape5'].forEach((s, i) => $(s)?.classList.toggle('d-none', i !== k));
   let suivi = null, recuUrl = null, ouvert = false;
 
   // choix du moyen de paiement
   const choisir = (m) => {
     document.querySelectorAll('#pay-methodes .methode').forEach((x) => x.classList.toggle('active', x === m));
     $('#pay-moyen').value = m.dataset.m; $('#pay-num-zone').classList.toggle('d-none', m.dataset.mobile !== '1');
+    // paiement par transfert : numéro marchand à afficher
+    if ($('#pay-consigne')) { $('#pay-consigne').classList.toggle('d-none', !m.dataset.numero); $('#pay-numero-marchand').textContent = m.dataset.numero; $('#pay-op').textContent = m.dataset.libelle; }
   };
+  choisir(document.querySelector('#pay-methodes .methode.active') || document.querySelector('#pay-methodes .methode'));
+  $('#pay-copier')?.addEventListener('click', async () => { try { await navigator.clipboard.writeText($('#pay-numero-marchand').textContent.replace(/\s/g, '')); EP.toast('Numéro copié.', 'info'); } catch (e) { /* presse-papiers indisponible */ } });
   $('#pay-methodes').addEventListener('click', (e) => { const m = e.target.closest('.methode'); if (m) choisir(m); });
   $('#pay-methodes').addEventListener('keydown', (e) => { const m = e.target.closest('.methode'); if (m && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); choisir(m); } });
 
@@ -21,6 +25,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const b = e.target.closest('[data-payer]'); if (!b) return;
     const d = JSON.parse(b.dataset.payer);
     $('#pay-echeance').value = d.id; $('#pay-montant').textContent = d.montant; $('#pay-sous').textContent = d.libelle;
+    document.querySelectorAll('.pay-montant-txt').forEach((x) => (x.textContent = d.montant)); if ($('#pay-ref')) $('#pay-ref').value = '';
     $('#pay-pin').value = ''; EP.erreurs(form, {}); etape(0); modalPay.show(); setTimeout(() => $('#pay-pin').focus(), 400);
   });
   mPay.addEventListener('shown.bs.modal', () => { ouvert = true; });
@@ -48,6 +53,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
+    if ($('#pay-ref') && $('#pay-ref').value.trim().length < 4) { EP.erreurs(form, { reference_transaction: ['Saisissez la référence de la transaction reçue par SMS.'] }); $('#pay-ref').focus(); return; }
     if (!/^\d{4}$/.test($('#pay-pin').value)) { EP.erreurs(form, { pin: ['Saisissez votre code PIN à 4 chiffres.'] }); $('#pay-pin').focus(); return; }
     EP.occupe($('#pay-go'), true);
     try {
@@ -55,6 +61,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (r.redirection) { location.href = r.redirection; return; } // page de paiement de l'agrégateur
       if (r.statut === 'reussi') return succes(r);
       if (r.statut === 'echoue') return echec(r.message);
+      if (r.passerelle === 'transfert') { $('#pay-declare-msg').textContent = r.message; etape(4); form.dataset.recharger = 1; return; }
       if (r.message) $('#pay-attente').textContent = r.message;
       etape(1); suivre(r.url_statut);
     } catch (err) {

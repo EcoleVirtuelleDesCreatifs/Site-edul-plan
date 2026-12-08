@@ -1,13 +1,13 @@
 @extends('layouts.public')
 @section('title', 'Qui sommes-nous · notre mission')
-@section('description', 'EDUPLAN, solution ivoirienne de paiement échelonné de la scolarité : notre histoire, notre mission, nos valeurs et nos engagements envers les familles et les établissements.')
+@section('description', 'EDUPLAN, solution burkinabè de paiement échelonné de la scolarité : notre histoire, notre mission, nos valeurs et nos engagements envers les familles et les établissements.')
 
 @section('content')
 <section class="hero-page">
   <div class="container">
     @include('partials.fil-ariane', ['items' => [['Qui sommes-nous', null]]])
     <p class="eyebrow">À propos</p><h1 class="display-5 mb-3" style="max-width:820px">Qui est <span class="vert">EDUPLAN</span> ?</h1>
-    <p class="lead mb-0" style="max-width:680px">Une solution ivoirienne qui permet aux familles de payer la scolarité de leurs enfants étape par étape, et aux établissements d’encaisser plus sereinement.</p>
+    <p class="lead mb-0" style="max-width:680px">Une solution burkinabè qui permet aux familles de payer la scolarité de leurs enfants étape par étape, et aux établissements d’encaisser plus sereinement.</p>
   </div>
   <svg class="courbe" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20 Q720 120 1440 20 L1440 110 L0 110Z" fill="#4A9E2F"/><path d="M0 44 Q720 144 1440 44 L1440 110 L0 110Z" fill="#fff"/></svg>
 </section>
@@ -29,8 +29,8 @@
       <p class="mb-0 opacity-75">En payant l’école étape par étape plutôt qu’en une seule fois, les parents gardent la maîtrise de leur budget et les enfants poursuivent leur scolarité sans interruption.</p></div></div>
     <div class="col-lg-6"><div class="card-ep p-4 p-lg-5">
       <p class="eyebrow">Notre vision</p>
-      <h2 class="mb-3">Qu’aucun enfant n’interrompe sa scolarité pour une question de calendrier de paiement.</h2>
-      <p class="mb-0">Nous voulons devenir la référence du paiement échelonné de la scolarité en Côte d’Ivoire, aux côtés des familles et des établissements.</p></div></div>
+      <h2 class="mb-3">Aucun enfant ne devrait interrompre sa scolarité pour une question de calendrier de paiement.</h2>
+      <p class="mb-0">Nous voulons devenir la référence du paiement échelonné de la scolarité au Burkina Faso, aux côtés des familles et des établissements.</p></div></div>
   </div>
 </div></section>
 

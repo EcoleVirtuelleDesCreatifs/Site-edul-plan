@@ -19,7 +19,7 @@ class PageController extends Controller
 
         return [
             ['Combien de versements puis-je choisir ?', "De $min à $max versements selon le montant et le calendrier de l’établissement."],
-            ['Comment payer chaque étape ?', 'Depuis votre espace parent : Orange Money, MTN MoMo, Moov Money, Wave ou carte bancaire. Votre reçu est disponible immédiatement.'],
+            ['Comment payer chaque étape ?', 'Envoyez le montant de l’échéance par Orange Money au '.config('eduplan.moyens.orange_money.numero').' ou par Moov Money au '.config('eduplan.moyens.moov_money.numero').', puis déclarez la référence de la transaction dans votre espace parent. Votre reçu vous est envoyé dès la vérification.'],
             ['Que se passe-t-il si je ne peux pas payer à temps ?', 'Contactez-nous avant l’échéance : nous cherchons ensemble une solution (report, nouveau calendrier).'],
             ['Mon établissement doit-il être partenaire ?', 'Les demandes sont plus rapides avec un établissement partenaire. Sinon, EDUPLAN contacte l’établissement pour vous.'],
             ['Quels documents dois-je fournir ?', 'Une pièce d’identité, un justificatif de domicile, un justificatif de revenus et le certificat d’inscription ou la facture de scolarité.'],
@@ -61,12 +61,12 @@ class PageController extends Controller
         }
         $d = $request->validate([
             'nom' => ['required', 'string', 'max:120'],
-            'telephone' => ['required', 'string', 'regex:/^[0-9 ]{10,14}$/'],
+            'telephone' => ['required', 'string', 'regex:/^(\+?226)?[0-9 ]{8,12}$/'],
             'email' => ['nullable', 'email', 'max:150'],
             'profil' => ['nullable', 'string', 'max:40'],
             'message' => ['nullable', 'string', 'max:2000'],
         ], [], ['telephone' => 'téléphone']);
-        $d['telephone'] = telephone_ci($d['telephone']);
+        $d['telephone'] = telephone_local($d['telephone']);
 
         $msg = MessageContact::create($d);
         $equipe = User::equipe()->where('statut', 'actif')->get()->filter->peut('messages.voir');

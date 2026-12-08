@@ -20,7 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
   };
   async function envoyerCode() {
     const r = await EP.requete(form.dataset.otp, { method: 'POST', body: { telephone: tel.value } });
-    document.getElementById('otp-num').textContent = '+225 ' + tel.value;
+    document.getElementById('otp-num').textContent = '+226 ' + tel.value;
     demo.classList.toggle('d-none', !r.code_demo); if (r.code_demo) demo.innerHTML = `<i class="bi bi-cone-striped me-1"></i>Mode test : votre code est <strong>${r.code_demo}</strong>`;
     chrono(); return r;
   }
@@ -93,7 +93,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const enfants = [...zone.querySelectorAll('.enfant')].map((x) => [`${x.querySelector('.e-prenom').value} ${x.querySelector('.e-nom').value.toUpperCase()}`, `${x.querySelector('.e-classe').value} · ${x.querySelector('.e-etab').value}`]);
     const r = document.getElementById('ins-recap');
     r.innerHTML = bloc('Identité', [['Nom', `${form.querySelector('input[name=civilite]:checked')?.value || ''} ${val('#i-prenom')} ${val('#i-nom').toUpperCase()}`], ['Né(e) le', val('#i-naiss') && EP.dateCourte(new Date(val('#i-naiss')))], ['Pièce', `${val('#i-piece')} n° ${val('#i-num').toUpperCase()}`], ['Profession', val('#i-prof')]], 0)
-      + bloc('Coordonnées', [['Téléphone', `+225 ${val('#i-tel')} ✓`], ['E-mail', val('#i-mail')], ['Adresse', `${val('#i-adr')}, ${val('#i-commune')}`]], 1)
+      + bloc('Coordonnées', [['Téléphone', `+226 ${val('#i-tel')} ✓`], ['E-mail', val('#i-mail')], ['Adresse', `${val('#i-adr')}, ${val('#i-commune')}`]], 1)
       + `<div class="col-12"><div class="bg-creme rounded-4 p-3"><div class="d-flex justify-content-between mb-2"><strong class="text-bleu">Enfants (${enfants.length})</strong><a href="#" class="small fw-bold" data-aller="2">Modifier</a></div>${enfants.map(([a, b]) => `<div class="d-flex justify-content-between small py-1 border-bottom gap-3"><span class="fw-bold text-bleu">${e(a)}</span><span class="text-gris text-end">${e(b)}</span></div>`).join('')}</div></div>`;
     r.querySelectorAll('[data-aller]').forEach((a) => a.addEventListener('click', (ev) => { ev.preventDefault(); wz.go(+a.dataset.aller); }));
   }

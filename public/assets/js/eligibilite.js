@@ -5,7 +5,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const total = f.querySelectorAll('.q').length;
   const res = document.getElementById('test-resultat');
   const bar = document.getElementById('test-prog'), txt = document.getElementById('test-prog-txt');
-  const motifs = ['avoir au moins 18 ans', 'être parent ou tuteur légal', 'avoir une pièce d’identité valide', 'résider en Côte d’Ivoire',
+  const motifs = ['avoir au moins 18 ans', 'être parent ou tuteur légal', 'avoir une pièce d’identité valide', 'résider au Burkina Faso',
     'avoir un enfant inscrit ou en cours d’inscription', 'disposer de revenus réguliers et d’un numéro mobile money'];
   f.addEventListener('change', () => {
     const rep = [...Array(total).keys()].map((i) => f.querySelector(`input[name=q${i}]:checked`)?.value);

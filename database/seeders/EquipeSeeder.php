@@ -11,11 +11,11 @@ class EquipeSeeder extends Seeder
     {
         $mdp = config('eduplan.seed_password');
         $equipe = [
-            ['Adjoua', 'N’GUESSAN', 'adjoua@eduplan.com', 'admin', 'actif'],
-            ['Kevin', 'AKA', 'kevin@eduplan.com', 'analyste', 'actif'],
-            ['Sarah', 'ZADI', 'sarah@eduplan.com', 'conseiller', 'actif'],
-            ['Paul', 'DIBY', 'paul@eduplan.com', 'recouvrement', 'actif'],
-            ['Lina', 'KOUAMÉ', 'lina@eduplan.com', 'lecture', 'invite'],
+            ['Aïcha', 'OUÉDRAOGO', 'admin@educplan.net', 'admin', 'actif'],
+            ['Moussa', 'KABORÉ', 'analyste@educplan.net', 'analyste', 'actif'],
+            ['Salimata', 'SAWADOGO', 'conseil@educplan.net', 'conseiller', 'actif'],
+            ['Boukary', 'ZONGO', 'recouvrement@educplan.net', 'recouvrement', 'actif'],
+            ['Rasmata', 'COMPAORÉ', 'finance@educplan.net', 'lecture', 'invite'],
         ];
         foreach ($equipe as [$prenoms, $nom, $email, $role, $statut]) {
             User::firstOrCreate(['email' => $email], [
@@ -23,6 +23,6 @@ class EquipeSeeder extends Seeder
                 'password' => $mdp, 'email_verified_at' => now(),
             ]);
         }
-        $this->command?->info("Équipe créée. Connexion : /admin/connexion · adjoua@eduplan.com · mot de passe « $mdp » (à changer).");
+        $this->command?->info("Équipe créée. Connexion : /admin/connexion · admin@educplan.net · mot de passe « $mdp » (à changer).");
     }
 }

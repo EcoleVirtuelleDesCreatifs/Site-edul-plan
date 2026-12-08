@@ -24,7 +24,7 @@ class ConnexionController extends Controller
         ], [], ['identifiant' => $request->input('mode') === 'email' ? 'adresse e-mail' : 'numéro de téléphone']);
 
         $champ = $request->input('mode');
-        $valeur = $champ === 'telephone' ? telephone_ci($request->input('identifiant')) : mb_strtolower(trim($request->input('identifiant')));
+        $valeur = $champ === 'telephone' ? telephone_local($request->input('identifiant')) : mb_strtolower(trim($request->input('identifiant')));
 
         $user = User::where($champ, $valeur)->first();
         if ($user?->estStaff()) {

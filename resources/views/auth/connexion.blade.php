@@ -20,9 +20,9 @@
       <li class="nav-item flex-fill"><button class="nav-link {{ $mode === 'email' ? 'active' : '' }} rounded-pill w-100 fw-bold" data-mode="email" type="button" role="tab">E-mail</button></li></ul>
     <div class="mb-3">
       <label class="form-label" for="l-id" id="l-id-lib">{{ $mode === 'email' ? 'Adresse e-mail' : 'Numéro de téléphone' }}</label>
-      <div class="input-group has-validation"><span class="input-group-text {{ $mode === 'email' ? 'd-none' : '' }}" id="l-prefixe">+225</span>
+      <div class="input-group has-validation"><span class="input-group-text {{ $mode === 'email' ? 'd-none' : '' }}" id="l-prefixe">+226</span>
         <input id="l-id" name="identifiant" class="form-control @error('identifiant') is-invalid @enderror" value="{{ old('identifiant') }}" required
-               inputmode="{{ $mode === 'email' ? 'email' : 'tel' }}" placeholder="{{ $mode === 'email' ? 'vous@exemple.com' : '07 00 00 00 00' }}" autocomplete="username">
+               inputmode="{{ $mode === 'email' ? 'email' : 'tel' }}" placeholder="{{ $mode === 'email' ? 'vous@exemple.com' : '70 12 34 56' }}" autocomplete="username">
         <div class="invalid-feedback">@error('identifiant'){{ $message }}@else Champ obligatoire.@enderror</div></div>
     </div>
     <div class="mb-2"><label class="form-label d-flex justify-content-between" for="l-mdp">Mot de passe <a href="{{ route('password.request') }}" class="small" data-bs-toggle="modal" data-bs-target="#modal-oubli">Mot de passe oublié ?</a></label>
@@ -37,7 +37,7 @@
 @section('modals')
 <div class="modal fade" id="modal-oubli" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content p-3" style="border-radius:22px"><div class="modal-body">
   <h2 class="h4">Mot de passe oublié</h2><p>Indiquez votre e-mail ou votre numéro : vous recevrez un lien de réinitialisation par e-mail.</p>
-  <form method="POST" action="{{ route('password.email') }}" data-ajax novalidate>@csrf<input class="form-control mb-3" name="identifiant" required placeholder="vous@exemple.com ou 07 00 00 00 00"><button class="btn btn-success w-100" type="submit">Envoyer le lien</button></form></div></div></div></div>
+  <form method="POST" action="{{ route('password.email') }}" data-ajax novalidate>@csrf<input class="form-control mb-3" name="identifiant" required placeholder="vous@exemple.com ou 70 12 34 56"><button class="btn btn-success w-100" type="submit">Envoyer le lien</button></form></div></div></div></div>
 @endsection
 
 @push('scripts')
@@ -48,7 +48,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('[data-mode]').forEach((x) => x.classList.toggle('active', x === b));
     const mail = b.dataset.mode === 'email'; mode.value = b.dataset.mode;
     lib.textContent = mail ? 'Adresse e-mail' : 'Numéro de téléphone'; pre.classList.toggle('d-none', mail);
-    id.type = mail ? 'email' : 'text'; id.inputMode = mail ? 'email' : 'tel'; id.placeholder = mail ? 'vous@exemple.com' : '07 00 00 00 00'; id.value = ''; id.focus();
+    id.type = mail ? 'email' : 'text'; id.inputMode = mail ? 'email' : 'tel'; id.placeholder = mail ? 'vous@exemple.com' : '70 12 34 56'; id.value = ''; id.focus();
   }));
 });
 </script>

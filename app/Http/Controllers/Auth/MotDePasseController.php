@@ -22,7 +22,7 @@ class MotDePasseController extends Controller
     {
         $request->validate(['identifiant' => ['required', 'string', 'max:150']]);
         $id = trim($request->input('identifiant'));
-        $user = str_contains($id, '@') ? User::where('email', mb_strtolower($id))->first() : User::where('telephone', telephone_ci($id))->first();
+        $user = str_contains($id, '@') ? User::where('email', mb_strtolower($id))->first() : User::where('telephone', telephone_local($id))->first();
 
         if ($user) {
             Password::sendResetLink(['email' => $user->email]);
