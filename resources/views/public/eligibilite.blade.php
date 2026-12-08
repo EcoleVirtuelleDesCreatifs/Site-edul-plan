@@ -19,25 +19,33 @@
 <section class="section bg-creme" id="test"><div class="container"><div class="row g-5">
   <div class="col-lg-5"><p class="eyebrow">Test d’éligibilité</p><h2>Le test en une minute</h2><p>Répondez aux six questions. Le résultat s’affiche immédiatement. Aucune donnée n’est enregistrée.</p>
     <div class="card-ep mt-4 h-auto"><div class="d-flex justify-content-between fw-bold text-bleu mb-2"><span>Progression</span><span id="test-prog-txt">0 / 6</span></div><div class="progress" style="height:10px"><div id="test-prog" class="progress-bar bg-success" style="width:0%"></div></div></div></div>
-  <div class="col-lg-7"><form id="test-eligibilite" data-inscription="{{ route('register') }}" data-contact="{{ route('home') }}#contact"><div class="q card-ep p-3 mb-3" data-q="0"><div class="d-flex gap-3 align-items-center flex-wrap"><span class="pastille bleu" style="width:34px;height:34px;font-size:.95rem">1</span>
-      <div class="fw-bold text-bleu flex-grow-1">Avez-vous 18 ans ou plus ?</div>
-      <div class="btn-group" role="group" aria-label="Réponse question 1"><input type="radio" class="btn-check" name="q0" id="q0o" value="1"><label class="btn btn-sm btn-outline-primary px-3" for="q0o">Oui</label>
-      <input type="radio" class="btn-check" name="q0" id="q0n" value="0"><label class="btn btn-sm btn-outline-primary px-3" for="q0n">Non</label></div></div></div><div class="q card-ep p-3 mb-3" data-q="1"><div class="d-flex gap-3 align-items-center flex-wrap"><span class="pastille bleu" style="width:34px;height:34px;font-size:.95rem">2</span>
-      <div class="fw-bold text-bleu flex-grow-1">Êtes-vous le parent ou le tuteur légal de l’enfant ?</div>
-      <div class="btn-group" role="group" aria-label="Réponse question 2"><input type="radio" class="btn-check" name="q1" id="q1o" value="1"><label class="btn btn-sm btn-outline-primary px-3" for="q1o">Oui</label>
-      <input type="radio" class="btn-check" name="q1" id="q1n" value="0"><label class="btn btn-sm btn-outline-primary px-3" for="q1n">Non</label></div></div></div><div class="q card-ep p-3 mb-3" data-q="2"><div class="d-flex gap-3 align-items-center flex-wrap"><span class="pastille bleu" style="width:34px;height:34px;font-size:.95rem">3</span>
-      <div class="fw-bold text-bleu flex-grow-1">Avez-vous une pièce d’identité en cours de validité ?</div>
-      <div class="btn-group" role="group" aria-label="Réponse question 3"><input type="radio" class="btn-check" name="q2" id="q2o" value="1"><label class="btn btn-sm btn-outline-primary px-3" for="q2o">Oui</label>
-      <input type="radio" class="btn-check" name="q2" id="q2n" value="0"><label class="btn btn-sm btn-outline-primary px-3" for="q2n">Non</label></div></div></div><div class="q card-ep p-3 mb-3" data-q="3"><div class="d-flex gap-3 align-items-center flex-wrap"><span class="pastille bleu" style="width:34px;height:34px;font-size:.95rem">4</span>
-      <div class="fw-bold text-bleu flex-grow-1">Résidez-vous au Burkina Faso ?</div>
-      <div class="btn-group" role="group" aria-label="Réponse question 4"><input type="radio" class="btn-check" name="q3" id="q3o" value="1"><label class="btn btn-sm btn-outline-primary px-3" for="q3o">Oui</label>
-      <input type="radio" class="btn-check" name="q3" id="q3n" value="0"><label class="btn btn-sm btn-outline-primary px-3" for="q3n">Non</label></div></div></div><div class="q card-ep p-3 mb-3" data-q="4"><div class="d-flex gap-3 align-items-center flex-wrap"><span class="pastille bleu" style="width:34px;height:34px;font-size:.95rem">5</span>
-      <div class="fw-bold text-bleu flex-grow-1">L’enfant est-il inscrit, ou en cours d’inscription, dans un établissement scolaire ?</div>
-      <div class="btn-group" role="group" aria-label="Réponse question 5"><input type="radio" class="btn-check" name="q4" id="q4o" value="1"><label class="btn btn-sm btn-outline-primary px-3" for="q4o">Oui</label>
-      <input type="radio" class="btn-check" name="q4" id="q4n" value="0"><label class="btn btn-sm btn-outline-primary px-3" for="q4n">Non</label></div></div></div><div class="q card-ep p-3 mb-3" data-q="5"><div class="d-flex gap-3 align-items-center flex-wrap"><span class="pastille bleu" style="width:34px;height:34px;font-size:.95rem">6</span>
-      <div class="fw-bold text-bleu flex-grow-1">Disposez-vous de revenus réguliers et d’un numéro mobile money à votre nom ?</div>
-      <div class="btn-group" role="group" aria-label="Réponse question 6"><input type="radio" class="btn-check" name="q5" id="q5o" value="1"><label class="btn btn-sm btn-outline-primary px-3" for="q5o">Oui</label>
-      <input type="radio" class="btn-check" name="q5" id="q5n" value="0"><label class="btn btn-sm btn-outline-primary px-3" for="q5n">Non</label></div></div></div>
+  <div class="col-lg-7"><form id="test-eligibilite" data-inscription="{{ route('register') }}" data-contact="{{ route('home') }}#contact">
+      @php
+        $questions = [
+          'Avez-vous 18 ans ou plus ?',
+          'Êtes-vous le parent ou le tuteur légal de l’enfant ?',
+          'Avez-vous une pièce d’identité en cours de validité ?',
+          'Résidez-vous au Burkina Faso ?',
+          'L’enfant est-il inscrit, ou en cours d’inscription, dans un établissement scolaire ?',
+          'Disposez-vous de revenus réguliers et d’un numéro mobile money à votre nom ?',
+        ];
+      @endphp
+      @foreach ($questions as $i => $q)
+        <div class="q card-ep p-3 p-md-4 mb-3" data-q="{{ $i }}" role="radiogroup" aria-labelledby="q{{ $i }}-titre">
+          <div class="d-flex gap-3 align-items-start mb-3">
+            <span class="pastille bleu flex-none" style="width:34px;height:34px;font-size:.95rem">{{ $i + 1 }}</span>
+            <span class="fw-bold text-bleu pt-1" id="q{{ $i }}-titre">{{ $q }}</span>
+          </div>
+          <div class="reponses d-flex flex-wrap gap-2">
+            <input type="radio" class="btn-check" name="q{{ $i }}" id="q{{ $i }}o" value="1" autocomplete="off">
+            <label class="btn reponse reponse-oui" for="q{{ $i }}o"><i class="bi bi-check-lg me-1"></i>Oui</label>
+            <input type="radio" class="btn-check" name="q{{ $i }}" id="q{{ $i }}n" value="0" autocomplete="off">
+            <label class="btn reponse reponse-non" for="q{{ $i }}n"><i class="bi bi-x-lg me-1"></i>Non</label>
+          </div>
+          <div class="small fw-bold mt-2 etat-reponse text-gris" aria-live="polite">Choisissez une réponse.</div>
+        </div>
+      @endforeach
+      <div class="d-flex justify-content-end"><button type="button" class="btn btn-sm btn-ghost d-none" id="test-recommencer"><i class="bi bi-arrow-counterclockwise me-1"></i>Recommencer le test</button></div>
     <div id="test-resultat" class="mt-4" aria-live="polite"></div></form></div>
 </div></div></section>
 

@@ -414,3 +414,14 @@ body.quitte { opacity: 0; transform: translateY(-6px); transition: opacity .22s 
   .modal { position: static !important; } .modal-dialog { max-width: 100% !important; margin: 0 !important; } .modal-backdrop { display: none !important; }
   body.modal-open > *:not(.modal) { display: none !important; }
 }
+
+/* Test d'éligibilité : une réponse par question, boutons séparés */
+.q .pastille.flex-none { flex: none; }
+.q .reponse { min-width: 112px; border: 2px solid var(--ep-ligne); background: #fff; color: var(--ep-bleu); border-radius: 999px; }
+.q .reponse:hover { border-color: var(--ep-bleu-80); background: #fff; color: var(--ep-bleu); }
+.q .btn-check:focus-visible + .reponse { box-shadow: 0 0 0 .22rem rgba(74, 158, 47, .25); }
+.q .btn-check:checked + .reponse-oui { background: var(--ep-vert); border-color: var(--ep-vert); color: #fff; }
+.q .btn-check:checked + .reponse-non { background: #C62F2F; border-color: #C62F2F; color: #fff; }
+.q.repondue-oui { border-color: #B9DCAB; } .q.repondue-non { border-color: #E8A3A3; }
+@media (max-width: 575px) { .q .reponse { flex: 1 1 0; } }
+@media (hover: none) { .q .reponse:hover { border-color: var(--ep-ligne); } }

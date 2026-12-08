@@ -7,11 +7,21 @@ document.addEventListener('DOMContentLoaded', () => {
   const bar = document.getElementById('test-prog'), txt = document.getElementById('test-prog-txt');
   const motifs = ['avoir au moins 18 ans', 'être parent ou tuteur légal', 'avoir une pièce d’identité valide', 'résider au Burkina Faso',
     'avoir un enfant inscrit ou en cours d’inscription', 'disposer de revenus réguliers et d’un numéro mobile money'];
+  document.getElementById('test-recommencer')?.addEventListener('click', () => { f.reset(); f.dispatchEvent(new Event('change')); f.querySelector('.q')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
   f.addEventListener('change', () => {
     const rep = [...Array(total).keys()].map((i) => f.querySelector(`input[name=q${i}]:checked`)?.value);
     const n = rep.filter((v) => v !== undefined).length;
     bar.style.width = (n / total * 100) + '%'; txt.textContent = `${n} / ${total}`;
-    f.querySelectorAll('.q').forEach((q, i) => q.style.borderColor = rep[i] === '0' ? '#E8A3A3' : rep[i] === '1' ? '#B9DCAB' : '');
+    // état de chaque question, indépendamment des autres
+    f.querySelectorAll('.q').forEach((q, i) => {
+      q.classList.toggle('repondue-oui', rep[i] === '1'); q.classList.toggle('repondue-non', rep[i] === '0');
+      const etat = q.querySelector('.etat-reponse');
+      if (etat) { etat.className = 'small fw-bold mt-2 etat-reponse ' + (rep[i] === undefined ? 'text-gris' : 'text-vert'); etat.innerHTML = rep[i] === undefined ? 'Choisissez une réponse.' : '<i class="bi bi-check2-circle me-1"></i>Réponse enregistrée : ' + (rep[i] === '1' ? 'Oui' : 'Non') + '. Vous pouvez la modifier.'; }
+    });
+    document.getElementById('test-recommencer')?.classList.toggle('d-none', n === 0);
+    // passe à la question suivante sans réponse
+    const suivante = f.querySelectorAll('.q')[rep.findIndex((v) => v === undefined)];
+    if (suivante && n < total && window.innerWidth < 992) suivante.scrollIntoView({ behavior: 'smooth', block: 'center' });
     if (n < total) { res.innerHTML = ''; return; }
     const manque = rep.map((v, i) => v === '0' ? motifs[i] : null).filter(Boolean);
     if (!manque.length) {
