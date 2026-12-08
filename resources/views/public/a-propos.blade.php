@@ -16,11 +16,13 @@
     <p class="eyebrow">Notre histoire</p><h2>Né d’une réalité préoccupante</h2>
     <p>Au Burkina Faso, les frais de scolarité représentent une charge financière importante pour de nombreuses familles. À chaque rentrée, les parents doivent mobiliser des sommes parfois difficiles à réunir, notamment pour assurer la scolarité de leurs enfants dans les établissements privés.</p>
     <p>Cette pression financière peut entraîner des retards de paiement, des impayés et parfois même l’exclusion des élèves en cours d’année. Le manque de moyens financiers figure parmi les principales causes d’interruption de la scolarité.</p>
-    {{-- Chiffre clé à ajouter avec sa source (ex. taux d’abandon scolaire au Burkina Faso, UNICEF ou ministère de l’Éducation) --}}
+    <p>Les chiffres de la sous-région sont parlants : en Côte d’Ivoire voisine, l’UNICEF relève un taux d’abandon de <strong>12,9 %</strong> dans les écoles primaires, et de <strong>15,9 %</strong> en milieu rural<sup><a href="#source-unicef" class="text-decoration-none">1</a></sup>.</p>
     <p>C’est face à cette réalité qu’EDUPLAN propose une alternative : permettre aux familles d’<strong>échelonner les frais de scolarité</strong> grâce à un plan de paiement clair, réparti sur l’année, avec un suivi en ligne et un accompagnement personnalisé.</p>
   </div>
   <div class="col-lg-6"><div class="card-ep creme p-4 p-lg-5 text-center"><img src="{{ asset('assets/img/logo-eduplan-vertical.svg') }}" loading="lazy" alt="EDUPLAN · Payer l’école étape par étape" class="img-fluid" style="max-height:300px"></div></div>
-</div></div></section>
+</div>
+<p class="small text-gris mt-4 mb-0" id="source-unicef"><sup>1</sup> UNICEF Innocenti, ministère de l’Éducation nationale de Côte d’Ivoire et UNICEF Côte d’Ivoire, <a href="https://www.unicef.org/innocenti/media/2981/file/UNICEF-DMS-Cote-dIvoire-Unpacking-Factors-Influencing-School-Performance-11.09.2023-FR.pdf" target="_blank" rel="noopener">Data Must Speak : comprendre les facteurs de performance des écoles ivoiriennes</a> (2023), données 2021, p. 22.</p>
+</div></section>
 
 <section class="section bg-creme" id="mission"><div class="container">
   <div class="row g-4">
