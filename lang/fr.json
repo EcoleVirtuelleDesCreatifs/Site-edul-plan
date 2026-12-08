@@ -1,0 +1,18 @@
+{
+    "(and :count more error)": "(et :count autre erreur)",
+    "(and :count more errors)": "(et :count autres erreurs)",
+    "The given data was invalid.": "Les informations saisies ne sont pas valides.",
+    "Too Many Attempts.": "Trop de tentatives. Patientez un instant.",
+    "Unauthenticated.": "Votre session a expiré. Reconnectez-vous.",
+    "This action is unauthorized.": "Action non autorisée.",
+    "Page Expired": "Page expirée",
+    "Not Found": "Page introuvable",
+    "Server Error": "Erreur du serveur",
+    "Forbidden": "Accès refusé",
+    "Previous": "Précédent",
+    "Next": "Suivant",
+    "Showing": "Affichage de",
+    "to": "à",
+    "of": "sur",
+    "results": "résultats"
+}

@@ -1,0 +1,13 @@
+{
+  "name": "EDUPLAN · Payer l’école étape par étape",
+  "short_name": "EDUPLAN",
+  "lang": "fr",
+  "start_url": "/espace",
+  "display": "standalone",
+  "background_color": "#FBF6EC",
+  "theme_color": "#0B2E6B",
+  "icons": [
+    { "src": "/assets/img/favicon-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "/assets/img/favicon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
