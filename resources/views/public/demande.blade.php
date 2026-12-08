@@ -36,7 +36,7 @@
       @if ($enfants->isNotEmpty())
         <div class="d-flex flex-wrap gap-2 mb-4" role="group" aria-label="Enfants enregistrés">
           @foreach ($enfants as $e)
-            <button type="button" class="btn btn-sm btn-outline-primary" data-enfant='@json(['id' => $e->id, 'nom' => $e->nom, 'prenoms' => $e->prenoms, 'naiss' => $e->date_naissance?->format('Y-m-d'), 'sexe' => $e->sexe, 'classe' => $e->classe, 'etab' => $e->ecole, 'commune' => $e->etablissement?->commune, 'lien' => $e->lien, 'matricule' => $e->matricule])'><i class="bi bi-person me-1"></i>{{ $e->prenoms }}</button>
+            <button type="button" class="btn btn-sm btn-outline-primary" data-enfant="{{ json_encode(['id' => $e->id, 'nom' => $e->nom, 'prenoms' => $e->prenoms, 'naiss' => $e->date_naissance?->format('Y-m-d'), 'sexe' => $e->sexe, 'classe' => $e->classe, 'etab' => $e->ecole, 'commune' => $e->etablissement?->commune, 'lien' => $e->lien, 'matricule' => $e->matricule]) }}"><i class="bi bi-person me-1"></i>{{ $e->prenoms }}</button>
           @endforeach
           <button type="button" class="btn btn-sm btn-ghost" data-enfant="nouveau"><i class="bi bi-plus-lg me-1"></i>Autre enfant</button>
         </div>

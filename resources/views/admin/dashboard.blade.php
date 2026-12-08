@@ -35,6 +35,6 @@
 @endsection
 @push('scripts')
 <script src="{{ asset('assets/vendor/chartjs/chart.umd.min.js') }}" defer></script>
-<script id="donnees-graph" type="application/json">@json(['graph' => $graph, 'donut' => $donut])</script>
+<script id="donnees-graph" type="application/json">{!! json_encode(['graph' => $graph, 'donut' => $donut], JSON_HEX_TAG | JSON_UNESCAPED_UNICODE) !!}</script>
 <script src="{{ asset('assets/js/admin.js') }}?v={{ filemtime(public_path('assets/js/admin.js')) }}" defer></script>
 @endpush
