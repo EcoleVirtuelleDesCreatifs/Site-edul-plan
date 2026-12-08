@@ -13,10 +13,11 @@
 </section>
 <section class="section"><div class="container"><div class="row g-5 align-items-center">
   <div class="col-lg-6">
-    <p class="eyebrow">Notre histoire</p><h2>Né d’un constat simple</h2>
-    <p>À chaque rentrée, de nombreuses familles doivent réunir en une seule fois des frais de scolarité importants. Cette pression pèse sur le budget du foyer et, parfois, sur la scolarité de l’enfant.</p>
-    <p>EDUPLAN propose une autre façon de faire : un <strong>plan de paiement clair</strong>, réparti sur l’année, suivi en ligne et accompagné par une équipe à l’écoute.</p>
-    {{-- À VALIDER PAR EDUPLAN : Texte de présentation à valider par EDUPLAN (date de création, fondateurs, chiffres clés). --}}
+    <p class="eyebrow">Notre histoire</p><h2>Né d’une réalité préoccupante</h2>
+    <p>Au Burkina Faso, les frais de scolarité représentent une charge financière importante pour de nombreuses familles. À chaque rentrée, les parents doivent mobiliser des sommes parfois difficiles à réunir, notamment pour assurer la scolarité de leurs enfants dans les établissements privés.</p>
+    <p>Cette pression financière peut entraîner des retards de paiement, des impayés et parfois même l’exclusion des élèves en cours d’année. Le manque de moyens financiers figure parmi les principales causes d’interruption de la scolarité.</p>
+    {{-- Chiffre clé à ajouter avec sa source (ex. taux d’abandon scolaire au Burkina Faso, UNICEF ou ministère de l’Éducation) --}}
+    <p>C’est face à cette réalité qu’EDUPLAN propose une alternative : permettre aux familles d’<strong>échelonner les frais de scolarité</strong> grâce à un plan de paiement clair, réparti sur l’année, avec un suivi en ligne et un accompagnement personnalisé.</p>
   </div>
   <div class="col-lg-6"><div class="card-ep creme p-4 p-lg-5 text-center"><img src="{{ asset('assets/img/logo-eduplan-vertical.svg') }}" loading="lazy" alt="EDUPLAN · Payer l’école étape par étape" class="img-fluid" style="max-height:300px"></div></div>
 </div></div></section>
