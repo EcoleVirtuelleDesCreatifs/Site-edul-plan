@@ -62,7 +62,7 @@
             'currenciesAccepted' => 'XOF',
             'paymentAccepted' => 'Orange Money, Moov Money',
             'priceRange' => 'XOF',
-            'sameAs' => array_values(config('eduplan.reseaux')),
+            'sameAs' => array_values(array_filter(\Illuminate\Support\Arr::except(config('eduplan.reseaux'), ['whatsapp']))),
         ],
         [
             '@type' => 'WebSite',

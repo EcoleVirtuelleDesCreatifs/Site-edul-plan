@@ -19,10 +19,11 @@ return [
         'alertes' => env('EDUPLAN_ALERT_EMAIL', env('EDUPLAN_CONTACT_EMAIL', 'contact@educplan.net')),
     ],
 
+    // Réseaux sociaux : seuls les liens renseignés s'affichent sur le site
     'reseaux' => [
-        'facebook' => 'https://www.facebook.com/',
-        'instagram' => 'https://www.instagram.com/',
-        'linkedin' => 'https://www.linkedin.com/',
+        'facebook' => env('EDUPLAN_FACEBOOK', 'https://www.facebook.com/educplan'),
+        'linkedin' => env('EDUPLAN_LINKEDIN', 'https://www.linkedin.com/company/147089494/'),
+        'instagram' => env('EDUPLAN_INSTAGRAM'),
         'whatsapp' => 'https://wa.me/22606634848',
     ],
 

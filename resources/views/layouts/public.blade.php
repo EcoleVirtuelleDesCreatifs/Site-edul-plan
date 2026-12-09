@@ -43,10 +43,9 @@
         <img src="{{ asset('assets/img/logo-eduplan-blanc.svg') }}" alt="EDUPLAN" height="48" class="mb-3" loading="lazy">
         <p class="mb-3">Payer l’école étape par étape. Un plan de paiement clair pour la scolarité de vos enfants.</p>
         <div class="reseaux">
-          <a href="{{ config('eduplan.reseaux.facebook') }}" aria-label="Facebook" target="_blank" rel="noopener"><i class="bi bi-facebook"></i></a>
-          <a href="{{ config('eduplan.reseaux.instagram') }}" aria-label="Instagram" target="_blank" rel="noopener"><i class="bi bi-instagram"></i></a>
-          <a href="{{ config('eduplan.reseaux.linkedin') }}" aria-label="LinkedIn" target="_blank" rel="noopener"><i class="bi bi-linkedin"></i></a>
-          <a href="{{ config('eduplan.reseaux.whatsapp') }}" aria-label="WhatsApp" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i></a>
+          @foreach (['facebook' => 'Facebook', 'linkedin' => 'LinkedIn', 'instagram' => 'Instagram', 'whatsapp' => 'WhatsApp'] as $res => $nom)
+            @if (config('eduplan.reseaux.'.$res))<a href="{{ config('eduplan.reseaux.'.$res) }}" aria-label="EDUPLAN sur {{ $nom }}" target="_blank" rel="noopener me"><i class="bi bi-{{ $res }}"></i></a>@endif
+          @endforeach
         </div>
       </div>
       <div class="col-6 col-lg-2"><h2 class="h6">EDUPLAN</h2><ul><li><a href="{{ route('a-propos') }}">Qui sommes-nous</a></li><li><a href="{{ route('a-propos') }}#mission">Notre mission</a></li><li><a href="{{ route('processus') }}">Le processus</a></li><li><a href="{{ route('home') }}#faq">Questions fréquentes</a></li></ul></div>
